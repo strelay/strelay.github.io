@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,8 @@
     <title>Strelay | Software, simplified.</title>
     <meta name="description" content="Strelay builds focused tools for everyday work. Iconsizer handles icon exports. Heroic Habit turns goals into trails. Email strelay@strelay.com.">
     <link rel="canonical" href="https://strelay.com/">
+
+    <script>document.documentElement.classList.remove('no-js');</script>
 
     <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="./images/favicon-32.png" sizes="32x32" type="image/png">
@@ -49,10 +51,8 @@
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="scroll-progress" aria-hidden="true">
-        <span class="scroll-dot"></span>
-        <span class="scroll-bar"></span>
-    </div>
+    <div class="progress-bar" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"></div>
 
     <header class="masthead">
         <div class="wrap masthead-inner">
@@ -78,52 +78,61 @@
                     <a class="text-link hero-link" href="#projects">See the products <span aria-hidden="true">&darr;</span></a>
                 </div>
                 <div class="hero-visual" aria-hidden="true">
-                    <img src="./images/strelay-mark-reverse-signal.svg" alt="" width="512" height="512">
+                    <img class="hero-mark-static" src="./images/strelay-mark-reverse-signal.svg" alt="" width="1024" height="1024">
+                    <canvas class="hero-canvas" id="relayCanvas"></canvas>
                 </div>
             </div>
         </section>
 
-        <section class="projects" id="projects" aria-labelledby="projects-title">
-            <div class="wrap">
-                <div class="projects-intro">
-                    <h2 id="projects-title">Two products.</h2>
-                    <p>A web tool and a mobile app, both built to get out of the way.</p>
+        <section class="rail-section" id="projects" aria-labelledby="projects-title">
+            <div class="rail-sticky">
+                <div class="rail-ui">
+                    <div class="wrap">
+                        <h2 id="projects-title">Two products.</h2>
+                    </div>
                 </div>
 
-                <article class="product product-iconsizer" aria-labelledby="iconsizer-title">
-                    <div class="product-copy">
-                        <p class="product-meta">Web tool, iconsizer.com</p>
-                        <h3 id="iconsizer-title">Iconsizer</h3>
-                        <p class="product-lead">Your time is better spent on your app, not its icons. Drop in one image and get every Android, iOS, favicon and SVG size you need.</p>
-                        <a class="text-link product-link" href="https://iconsizer.com/" target="_blank" rel="noopener noreferrer">Open Iconsizer <span aria-hidden="true">&nearr;</span></a>
-                    </div>
-                    <div class="product-visual product-triangle" aria-hidden="true">
-                        <img src="./images/iconsizer-mark.svg" alt="" width="460" height="460">
-                    </div>
-                </article>
-            </div>
-        </section>
+                <div class="rail-track">
+                    <article class="rail-panel rail-iconsizer" aria-labelledby="iconsizer-title">
+                        <div class="wrap rail-panel-inner product">
+                            <div class="product-copy">
+                                <p class="product-meta">Web tool, iconsizer.com</p>
+                                <h3 id="iconsizer-title">Iconsizer</h3>
+                                <p class="product-lead">Your time is better spent on your app, not its icons. Drop in one image and get every Android, iOS, favicon and SVG size you need.</p>
+                                <a class="text-link product-link" href="https://iconsizer.com/" target="_blank" rel="noopener noreferrer">Open Iconsizer <span aria-hidden="true">&nearr;</span></a>
+                            </div>
+                            <div class="product-visual product-triangle" aria-hidden="true">
+                                <img src="./images/iconsizer-mark.svg" alt="" width="460" height="460">
+                            </div>
+                        </div>
+                    </article>
 
-        <section class="heroic-feature" id="heroic" aria-labelledby="heroic-title">
-            <div class="wrap">
-                <article class="product product-heroic">
-                    <div class="product-visual product-phone">
-                        <img src="./images/heroic-habit-today-960.png"
-                             srcset="./images/heroic-habit-today-640.png 640w, ./images/heroic-habit-today-960.png 960w"
-                             sizes="(max-width: 860px) 300px, 360px"
-                             width="960" height="2186"
-                             alt="The Heroic Habit Today screen, showing a trail of completed waypoints."
-                             decoding="async">
-                    </div>
-                    <div class="product-copy product-copy-heroic">
-                        <p class="product-meta">Mobile app, heroichabit.com</p>
-                        <h3 id="heroic-title">Heroic Habit</h3>
-                        <p class="product-lead">Turn the goals you care about into a trail you can see. Pick a route, mark your waypoints, and grow a character that reflects your progress.</p>
-                        <p class="product-lead product-lead-secondary">A trail is a path to a real goal. A waypoint is one quest you mark today. The route draws itself behind you.</p>
-                        <a class="text-link product-link" href="https://heroichabit.com/" target="_blank" rel="noopener noreferrer">Visit Heroic Habit <span aria-hidden="true">&nearr;</span></a>
-                    </div>
-                    <p class="product-quote">&ldquo;Your guide, not your judge.&rdquo;</p>
-                </article>
+                    <article class="rail-panel rail-heroic" aria-labelledby="heroic-title">
+                        <div class="wrap rail-panel-inner product product-heroic">
+                            <div class="product-visual product-phone">
+                                <img src="./images/heroic-habit-today-960.png"
+                                     srcset="./images/heroic-habit-today-640.png 640w, ./images/heroic-habit-today-960.png 960w"
+                                     sizes="(max-width: 860px) 300px, 360px"
+                                     width="960" height="2186"
+                                     alt="The Heroic Habit Today screen, showing a trail of completed waypoints."
+                                     decoding="async">
+                            </div>
+                            <div class="product-copy product-copy-heroic">
+                                <p class="product-meta">Mobile app, heroichabit.com</p>
+                                <h3 id="heroic-title">Heroic Habit</h3>
+                                <p class="product-lead">Turn the goals you care about into a trail you can see. Pick a route, mark your waypoints, and grow a character that reflects your progress.</p>
+                                <p class="product-lead product-lead-secondary">A trail is a path to a real goal. A waypoint is one quest you mark today. The route draws itself behind you.</p>
+                                <a class="text-link product-link" href="https://heroichabit.com/" target="_blank" rel="noopener noreferrer">Visit Heroic Habit <span aria-hidden="true">&nearr;</span></a>
+                            </div>
+                            <p class="product-quote">&ldquo;Your guide, not your judge.&rdquo;</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="rail-progress" aria-hidden="true">
+                    <span class="rail-progress-line"></span>
+                    <span class="rail-progress-dot"></span>
+                </div>
             </div>
         </section>
 
