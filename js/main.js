@@ -345,31 +345,6 @@
         });
     }
 
-    /* Pointer tilt on the app devices */
-
-    function initTilt() {
-        if (mobileQuery.matches || reduceMotion.matches) return;
-        if (window.matchMedia("(hover: none)").matches) return;
-
-        var stack = document.querySelector("[data-tilt]");
-        if (!stack) return;
-
-        stack.addEventListener("pointermove", function (event) {
-            var rect = stack.getBoundingClientRect();
-            var px = (event.clientX - rect.left) / rect.width - 0.5;
-            var py = (event.clientY - rect.top) / rect.height - 0.5;
-            var rotateX = clamp(py * -8, -6, 6);
-            var rotateY = clamp(px * 10, -7, 7);
-
-            stack.style.transform = "rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
-        }, { passive: true });
-
-        stack.addEventListener("pointerleave", function () {
-            stack.style.transform = "";
-        });
-    }
-
     initCursor();
     initDotMark();
-    initTilt();
 })();

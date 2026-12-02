@@ -347,25 +347,7 @@ a {
     max-width: 540px;
 }
 
-.heroic-meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--muted);
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.4;
-}
-
-.heroic-icon {
-    flex: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 11px;
-}
-
 .heroic h2 {
-    margin-top: 24px;
     font-size: clamp(3rem, 5.5vw, 5.5rem);
     font-weight: 600;
     line-height: 0.94;
@@ -399,54 +381,34 @@ a {
     text-wrap: pretty;
 }
 
-.phone-stack {
+.phone-stage {
     position: relative;
-    width: min(100%, 560px);
-    aspect-ratio: 560 / 820;
+    width: min(100%, 470px);
     margin-inline: auto;
-    perspective: 1200px;
-    transform-style: preserve-3d;
-    transition: transform 0.2s ease-out;
-    will-change: transform;
 }
 
 .phone {
-    position: absolute;
+    position: relative;
+    width: min(100%, 390px);
     padding: 10px;
     border-radius: 42px;
     background: var(--ink);
     box-shadow: 0 24px 60px rgba(18, 17, 16, 0.18), 0 4px 14px rgba(18, 17, 16, 0.1);
-    transform-style: preserve-3d;
 }
 
 .phone img {
+    display: block;
     width: 100%;
     height: auto;
     border-radius: 33px;
 }
 
-.phone-back {
-    top: 0;
-    right: 0;
-    z-index: 1;
-    width: 55%;
-    transform: rotate(3deg);
-}
-
-.phone-front {
-    top: 13%;
-    left: 0;
-    z-index: 2;
-    width: 62%;
-    transform: rotate(-2deg);
-}
-
 .sprig {
     position: absolute;
     right: -4%;
-    bottom: 1%;
-    z-index: 3;
-    width: 30%;
+    bottom: 0;
+    z-index: 2;
+    width: 34%;
     height: auto;
     animation: bob 6s ease-in-out infinite;
     transform-origin: 50% 100%;
@@ -460,6 +422,62 @@ a {
 
     50% {
         transform: translateY(-8px) rotate(2deg);
+    }
+}
+
+/* Liquid section transitions */
+
+.liquid-divider {
+    position: relative;
+    height: clamp(72px, 9vw, 120px);
+    overflow: hidden;
+}
+
+.wave-strip {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    animation: wave-drift 28s linear infinite;
+}
+
+.wave-strip svg {
+    display: block;
+    flex: none;
+    width: 50%;
+    height: 100%;
+}
+
+.liquid-divider.to-paper {
+    background: var(--ink);
+}
+
+.liquid-divider.to-paper .wave-strip path {
+    fill: var(--paper);
+}
+
+.liquid-divider.to-ink {
+    background: var(--paper);
+}
+
+.liquid-divider.to-ink .wave-strip path {
+    fill: var(--ink);
+}
+
+.liquid-divider.to-signal {
+    background: var(--ink);
+}
+
+.liquid-divider.to-signal .wave-strip path {
+    fill: var(--signal);
+}
+
+@keyframes wave-drift {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
     }
 }
 
@@ -627,29 +645,18 @@ a {
         font-size: clamp(3rem, 8vw, 4.5rem);
     }
 
-    .phone-stack {
+    .phone-stage {
         width: min(100%, 330px);
-        aspect-ratio: auto;
-        min-height: 0;
-        padding-bottom: 40px;
     }
 
-    .phone-back {
-        display: none;
-    }
-
-    .phone-front {
-        position: relative;
-        top: 0;
-        left: 0;
+    .phone {
         width: 100%;
-        transform: none;
     }
 
     .sprig {
         right: -8%;
         bottom: 0;
-        width: 32%;
+        width: 34%;
     }
 
     .approach-grid {
@@ -712,7 +719,7 @@ a {
         margin-top: 28px;
     }
 
-    .phone-stack {
+    .phone-stage {
         width: min(100%, 300px);
     }
 }
@@ -739,9 +746,8 @@ a {
         display: none;
     }
 
-    .phone-stack {
-        transition: none !important;
-        transform: none !important;
+    .wave-strip {
+        animation: none !important;
     }
 
     *,
