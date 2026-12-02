@@ -46,7 +46,7 @@
     }
     </script>
 </head>
-<body>
+<body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="cursor" aria-hidden="true"></div>
 
@@ -97,12 +97,17 @@
                     <p class="heroic-quote">&ldquo;Your guide, not your judge.&rdquo;</p>
                 </div>
 
-                <div class="phone-stage">
-                    <div class="phone">
+                <div class="app-stage">
+                    <div class="app-card">
+                        <div class="app-card-bar">
+                            <span class="app-card-dot" aria-hidden="true"></span>
+                            <span>Heroic Habit</span>
+                            <span class="app-card-screen-name">Today</span>
+                        </div>
                         <img src="./images/heroic-habit-today-960.png"
                              srcset="./images/heroic-habit-today-640.png 640w, ./images/heroic-habit-today-960.png 960w"
-                             sizes="(max-width: 860px) 300px, 390px"
-                             width="960" height="2126"
+                             sizes="(max-width: 860px) 330px, 420px"
+                             width="960" height="1983"
                              alt="The Heroic Habit Today screen, showing a trail of completed waypoints."
                              decoding="async">
                     </div>
@@ -146,9 +151,7 @@
 
                 <footer class="footer">
                     <p>&copy; 2026 Strelay. All rights reserved.</p>
-                    <nav aria-label="Product">
-                        <a href="https://heroichabit.com/" target="_blank" rel="noopener noreferrer">Heroic Habit</a>
-                    </nav>
+                    <a class="footer-top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
                 </footer>
             </div>
         </section>
