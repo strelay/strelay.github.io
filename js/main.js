@@ -16,121 +16,6 @@
         return Math.min(max, Math.max(min, value));
     }
 
-    /* Document progress bar */
-
-    function initProgress() {
-        var root = document.documentElement;
-
-        function update() {
-            var max = root.scrollHeight - window.innerHeight;
-            var progress = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
-            root.style.setProperty("--scroll-progress", progress.toFixed(4));
-        }
-
-        window.addEventListener("scroll", update, { passive: true });
-        window.addEventListener("resize", update);
-        window.addEventListener("load", update);
-        update();
-    }
-
-    /* Pinned horizontal product rail */
-
-    function initRail() {
-        var section = document.querySelector(".rail-section");
-        var track = document.querySelector(".rail-track");
-        var dot = document.querySelector(".rail-progress-dot");
-
-        if (!section || !track) return;
-
-        var current = 0;
-        var target = 0;
-        var running = false;
-        var frameId = null;
-
-        function isStacked() {
-            return mobileQuery.matches || reduceMotion.matches;
-        }
-
-        function updateTarget() {
-            if (isStacked()) {
-                target = 0;
-                return;
-            }
-
-            var rect = section.getBoundingClientRect();
-            var distance = section.offsetHeight - window.innerHeight;
-            target = distance > 0 ? clamp(-rect.top / distance, 0, 1) : 0;
-        }
-
-        function loop() {
-            if (!running) return;
-
-            current += (target - current) * 0.11;
-            if (Math.abs(target - current) < 0.0005) current = target;
-
-            track.style.transform = "translate3d(" + (-current * 100).toFixed(3) + "vw, 0, 0)";
-            if (dot) dot.style.left = (current * 100).toFixed(3) + "%";
-
-            frameId = window.requestAnimationFrame(loop);
-        }
-
-        function start() {
-            if (running) return;
-            running = true;
-            frameId = window.requestAnimationFrame(loop);
-        }
-
-        function stop() {
-            running = false;
-            if (frameId) window.cancelAnimationFrame(frameId);
-            frameId = null;
-        }
-
-        function syncMode() {
-            updateTarget();
-
-            if (isStacked()) {
-                stop();
-                current = 0;
-                target = 0;
-                track.style.transform = "";
-                if (dot) dot.style.left = "0%";
-                return;
-            }
-
-            start();
-        }
-
-        window.addEventListener("scroll", function () {
-            updateTarget();
-            if (!isStacked()) start();
-        }, { passive: true });
-
-        var panels = track.querySelectorAll(".rail-panel");
-        Array.prototype.forEach.call(track.querySelectorAll("a"), function (link) {
-            link.addEventListener("focus", function () {
-                if (isStacked()) return;
-
-                var panel = link.closest(".rail-panel");
-                var index = Array.prototype.indexOf.call(panels, panel);
-                if (index < 0) return;
-
-                var distance = section.offsetHeight - window.innerHeight;
-                if (distance <= 0) return;
-
-                window.scrollTo({
-                    top: section.offsetTop + distance * (index / Math.max(1, panels.length - 1)),
-                    behavior: "smooth"
-                });
-            });
-        });
-
-        window.addEventListener("resize", syncMode);
-        onMediaChange(mobileQuery, syncMode);
-        onMediaChange(reduceMotion, syncMode);
-        syncMode();
-    }
-
     /* Trailing signal cursor */
 
     function initCursor() {
@@ -182,9 +67,9 @@
         loop();
     }
 
-    /* Particle relay mark */
+    /* Dot-matrix relay mark */
 
-    function initParticleMark() {
+    function initDotMark() {
         if (reduceMotion.matches) return;
 
         var visual = document.querySelector(".hero-visual");
@@ -202,14 +87,15 @@
         var centerX = 0;
         var centerY = 0;
         var markSize = 0;
-        var particles = [];
+        var dotStep = 0;
+        var dots = [];
         var pathPoints = [];
         var pointer = { x: 0, y: 0, active: false };
         var running = false;
         var frameId = null;
         var ready = false;
         var startedAt = performance.now();
-        var particleCount = mobileQuery.matches ? 1800 : 5200;
+        var dotsAcross = 84;
 
         function buildChannelPath() {
             var svgNS = "http://www.w3.org/2000/svg";
@@ -243,19 +129,21 @@
             centerX = width / 2;
             centerY = height / 2;
             markSize = Math.min(width, height);
+            dotStep = markSize / dotsAcross;
 
             canvas.width = Math.round(width * dpr);
             canvas.height = Math.round(height * dpr);
             context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            for (var i = 0; i < particles.length; i += 1) {
-                var particle = particles[i];
-                particle.tx = centerX + (particle.nx - 0.5) * markSize;
-                particle.ty = centerY + (particle.ny - 0.5) * markSize;
+            for (var i = 0; i < dots.length; i += 1) {
+                var dot = dots[i];
+                dot.tx = centerX + (dot.nx - 0.5) * markSize;
+                dot.ty = centerY + (dot.ny - 0.5) * markSize;
+                dot.radius = dotStep * dot.scale * 0.5;
             }
         }
 
-        function buildTargets() {
+        function buildDots() {
             var sampleSize = 640;
             var offscreen = document.createElement("canvas");
             offscreen.width = sampleSize;
@@ -266,46 +154,45 @@
 
             offContext.drawImage(image, 0, 0, sampleSize, sampleSize);
             var pixels = offContext.getImageData(0, 0, sampleSize, sampleSize).data;
-            var points = [];
 
-            for (var y = 0; y < sampleSize; y += 4) {
-                for (var x = 0; x < sampleSize; x += 4) {
-                    var alpha = pixels[(y * sampleSize + x) * 4 + 3];
+            dots = [];
+
+            for (var row = 0; row < dotsAcross; row += 1) {
+                for (var col = 0; col < dotsAcross; col += 1) {
+                    var nx = (col + 0.5) / dotsAcross;
+                    var ny = (row + 0.5) / dotsAcross;
+                    var px = Math.min(sampleSize - 1, Math.round(nx * sampleSize));
+                    var py = Math.min(sampleSize - 1, Math.round(ny * sampleSize));
+                    var alpha = pixels[(py * sampleSize + px) * 4 + 3];
+
                     if (alpha > 120) {
-                        points.push({ x: x / sampleSize, y: y / sampleSize });
+                        dots.push({
+                            nx: nx,
+                            ny: ny,
+                            x: 0,
+                            y: 0,
+                            tx: 0,
+                            ty: 0,
+                            vx: 0,
+                            vy: 0,
+                            radius: 0,
+                            scale: 0.62,
+                            phase: Math.random() * Math.PI * 2
+                        });
                     }
                 }
             }
 
-            if (!points.length) return;
-
-            for (var i = points.length - 1; i > 0; i -= 1) {
-                var j = Math.floor(Math.random() * (i + 1));
-                var swap = points[i];
-                points[i] = points[j];
-                points[j] = swap;
-            }
-
-            particles = [];
-            for (var p = 0; p < particleCount; p += 1) {
-                var target = points[p % points.length];
-                var alphaValue = Math.random() * 0.5 + 0.45;
-                particles.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    vx: 0,
-                    vy: 0,
-                    nx: target.x + (Math.random() - 0.5) * 0.01,
-                    ny: target.y + (Math.random() - 0.5) * 0.01,
-                    tx: 0,
-                    ty: 0,
-                    size: Math.random() * 2.4 + 1.4,
-                    phase: Math.random() * Math.PI * 2,
-                    style: "rgba(244, 241, 233, " + alphaValue.toFixed(3) + ")"
-                });
-            }
+            if (!dots.length) return;
 
             resize();
+
+            for (var i = 0; i < dots.length; i += 1) {
+                var dot = dots[i];
+                dot.x = dot.tx + (Math.random() - 0.5) * markSize * 0.55;
+                dot.y = dot.ty + (Math.random() - 0.5) * markSize * 0.55;
+            }
+
             ready = true;
             visual.classList.add("is-live");
             start();
@@ -324,7 +211,7 @@
         }
 
         function drawPathLine() {
-            context.strokeStyle = "rgba(43, 69, 255, 0.16)";
+            context.strokeStyle = "rgba(43, 69, 255, 0.18)";
             context.lineWidth = 1.5;
             context.beginPath();
 
@@ -344,21 +231,19 @@
             context.clearRect(0, 0, width, height);
 
             var time = timestamp - startedAt;
-            var hero = visual.closest(".hero");
-            var heroHeight = hero ? hero.offsetHeight : window.innerHeight;
-            var scatter = clamp(window.scrollY / Math.max(1, heroHeight), 0, 1);
 
-            for (var i = 0; i < particles.length; i += 1) {
-                var particle = particles[i];
-                var idleX = Math.sin(time * 0.0008 + particle.phase) * 0.28;
-                var idleY = Math.cos(time * 0.0006 + particle.phase) * 0.28;
+            context.beginPath();
+            for (var i = 0; i < dots.length; i += 1) {
+                var dot = dots[i];
+                var idleX = Math.sin(time * 0.0008 + dot.phase) * 0.18;
+                var idleY = Math.cos(time * 0.0006 + dot.phase) * 0.18;
 
-                var ax = (particle.tx - particle.x) * 0.035;
-                var ay = (particle.ty - particle.y) * 0.035;
+                var ax = (dot.tx - dot.x) * 0.045;
+                var ay = (dot.ty - dot.y) * 0.045;
 
                 if (pointer.active) {
-                    var dx = particle.x - pointer.x;
-                    var dy = particle.y - pointer.y;
+                    var dx = dot.x - pointer.x;
+                    var dy = dot.y - pointer.y;
                     var distanceSquared = dx * dx + dy * dy;
                     var radius = 100;
 
@@ -370,22 +255,16 @@
                     }
                 }
 
-                if (scatter > 0) {
-                    var outX = particle.x - centerX;
-                    var outY = particle.y - centerY;
-                    var outDistance = Math.sqrt(outX * outX + outY * outY) || 1;
-                    ax += (outX / outDistance) * scatter * 0.11;
-                    ay += (outY / outDistance) * scatter * 0.11;
-                }
+                dot.vx = (dot.vx + ax) * 0.86;
+                dot.vy = (dot.vy + ay) * 0.86;
+                dot.x += dot.vx + idleX;
+                dot.y += dot.vy + idleY;
 
-                particle.vx = (particle.vx + ax) * 0.9;
-                particle.vy = (particle.vy + ay) * 0.9;
-                particle.x += particle.vx + idleX;
-                particle.y += particle.vy + idleY;
-
-                context.fillStyle = particle.style;
-                context.fillRect(particle.x, particle.y, particle.size, particle.size);
+                context.moveTo(dot.x + dot.radius, dot.y);
+                context.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
             }
+            context.fillStyle = "rgba(244, 241, 233, 0.86)";
+            context.fill();
 
             drawPathLine();
 
@@ -427,9 +306,9 @@
         buildChannelPath();
 
         if (image.complete && image.naturalWidth) {
-            buildTargets();
+            buildDots();
         } else {
-            image.addEventListener("load", buildTargets, { once: true });
+            image.addEventListener("load", buildDots, { once: true });
         }
 
         visual.addEventListener("pointermove", function (event) {
@@ -466,38 +345,31 @@
         });
     }
 
-    /* Mobile product reveals */
+    /* Pointer tilt on the app devices */
 
-    function initReveals() {
-        var panels = document.querySelectorAll(".rail-panel");
-        if (!panels.length) return;
+    function initTilt() {
+        if (mobileQuery.matches || reduceMotion.matches) return;
+        if (window.matchMedia("(hover: none)").matches) return;
 
-        document.documentElement.classList.add("reveal-ready");
+        var stack = document.querySelector("[data-tilt]");
+        if (!stack) return;
 
-        if (!("IntersectionObserver" in window) || reduceMotion.matches) {
-            Array.prototype.forEach.call(panels, function (panel) {
-                panel.classList.add("is-visible");
-            });
-            return;
-        }
+        stack.addEventListener("pointermove", function (event) {
+            var rect = stack.getBoundingClientRect();
+            var px = (event.clientX - rect.left) / rect.width - 0.5;
+            var py = (event.clientY - rect.top) / rect.height - 0.5;
+            var rotateX = clamp(py * -8, -6, 6);
+            var rotateY = clamp(px * 10, -7, 7);
 
-        var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.16 });
+            stack.style.transform = "rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
+        }, { passive: true });
 
-        Array.prototype.forEach.call(panels, function (panel) {
-            observer.observe(panel);
+        stack.addEventListener("pointerleave", function () {
+            stack.style.transform = "";
         });
     }
 
-    initProgress();
-    initRail();
     initCursor();
-    initParticleMark();
-    initReveals();
+    initDotMark();
+    initTilt();
 })();
