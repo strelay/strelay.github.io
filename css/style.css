@@ -391,35 +391,9 @@ a {
     width: min(100%, 390px);
     overflow: hidden;
     border: 1px solid rgba(18, 17, 16, 0.14);
-    border-radius: 20px;
+    border-radius: 12px;
     background: #FFFFFF;
     box-shadow: 0 24px 60px rgba(18, 17, 16, 0.16), 0 4px 14px rgba(18, 17, 16, 0.08);
-}
-
-.app-card-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-}
-
-.app-card-dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #35C46A;
-}
-
-.app-card-screen-name {
-    margin-left: auto;
-    color: var(--paper-soft);
-    font-weight: 400;
 }
 
 .app-card img {
@@ -667,6 +641,7 @@ a {
 
     .app-stage {
         width: min(100%, 330px);
+        padding-bottom: 120px;
     }
 
     .app-card {
@@ -674,7 +649,9 @@ a {
     }
 
     .sprig {
-        display: none;
+        right: 0;
+        bottom: 0;
+        width: 30%;
     }
 
     .approach-grid {
@@ -739,6 +716,7 @@ a {
 
     .app-stage {
         width: min(100%, 300px);
+        padding-bottom: 110px;
     }
 }
 
