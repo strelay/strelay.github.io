@@ -418,7 +418,7 @@ a {
     outline: none;
     background: none;
     cursor: pointer;
-    transform: translateX(-25%);
+    transform: translateX(-35%);
     -webkit-appearance: none;
     appearance: none;
     -webkit-tap-highlight-color: transparent;
@@ -435,11 +435,32 @@ a {
     outline-offset: 6px;
 }
 
+.sprig-idle {
+    display: block;
+    transform-origin: 50% 100%;
+    animation: sprig-idle 6s ease-in-out infinite;
+}
+
+.sprig-button.is-playing .sprig-idle {
+    animation-play-state: paused;
+}
+
 .sprig-button .mascot {
     display: block;
     width: 100%;
     height: auto;
     overflow: visible;
+}
+
+@keyframes sprig-idle {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(2deg);
+    }
 }
 
 .mascot {
@@ -910,6 +931,7 @@ a {
     .hero h1 .line > span,
     .hero-lead,
     .hero-link,
+    .sprig-idle,
     .mascot,
     .mascot * {
         animation: none !important;

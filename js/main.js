@@ -167,7 +167,10 @@
                     var py = Math.min(sampleSize - 1, Math.round(ny * sampleSize));
                     var alpha = pixels[(py * sampleSize + px) * 4 + 3];
 
-                    if (alpha > 120) {
+                    var dx = nx - 0.5;
+                    var dy = ny - 0.5;
+
+                    if (alpha > 120 && dx * dx + dy * dy > 0.115 * 0.115) {
                         dots.push({
                             nx: nx,
                             ny: ny,
@@ -372,11 +375,13 @@
 
             var state = states[stateIndex % states.length];
             stateIndex += 1;
+            button.classList.add("is-playing");
             mascot.classList.add(state);
 
             timer = window.setTimeout(function () {
                 mascot.classList.remove(state);
                 mascot.classList.add("is-idle");
+                button.classList.remove("is-playing");
             }, 900);
         });
 
