@@ -382,13 +382,17 @@ a {
 }
 
 .app-stage {
+    width: 100%;
+}
+
+.app-wrap {
     position: relative;
-    width: min(100%, 540px);
+    width: min(100%, 390px);
     margin-inline: auto;
 }
 
 .app-card {
-    width: min(100%, 390px);
+    width: 100%;
     overflow: hidden;
     border: 1px solid rgba(18, 17, 16, 0.14);
     border-radius: 12px;
@@ -402,15 +406,29 @@ a {
     height: auto;
 }
 
-.sprig {
+.sprig-button {
     position: absolute;
-    right: 0;
+    left: 100%;
     bottom: 0;
-    z-index: 2;
-    width: 26%;
+    z-index: 3;
+    width: 31%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transform: translateX(-25%);
+}
+
+.sprig {
+    display: block;
+    width: 100%;
     height: auto;
     animation: bob 6s ease-in-out infinite;
     transform-origin: 50% 100%;
+}
+
+.sprig-button.is-bouncing .sprig {
+    animation: sprig-click 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 @keyframes bob {
@@ -421,6 +439,28 @@ a {
 
     50% {
         transform: translateY(-8px) rotate(2deg);
+    }
+}
+
+@keyframes sprig-click {
+    0% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    28% {
+        transform: translateY(-16px) rotate(8deg);
+    }
+
+    52% {
+        transform: translateY(0) rotate(-6deg);
+    }
+
+    72% {
+        transform: translateY(-6px) rotate(3deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(-2deg);
     }
 }
 
@@ -639,19 +679,8 @@ a {
         font-size: clamp(3rem, 8vw, 4.5rem);
     }
 
-    .app-stage {
-        width: min(100%, 330px);
-        padding-bottom: 120px;
-    }
-
-    .app-card {
-        width: 100%;
-    }
-
-    .sprig {
-        right: 0;
-        bottom: 0;
-        width: 30%;
+    .app-wrap {
+        width: min(100%, 280px);
     }
 
     .approach-grid {
@@ -714,9 +743,8 @@ a {
         margin-top: 28px;
     }
 
-    .app-stage {
-        width: min(100%, 300px);
-        padding-bottom: 110px;
+    .app-wrap {
+        width: min(100%, 280px);
     }
 }
 
@@ -734,7 +762,8 @@ a {
     .hero h1 .line > span,
     .hero-lead,
     .hero-link,
-    .sprig {
+    .sprig,
+    .sprig-button.is-bouncing .sprig {
         animation: none !important;
     }
 

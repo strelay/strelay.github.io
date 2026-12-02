@@ -345,6 +345,26 @@
         });
     }
 
+    /* Sprig click bounce */
+
+    function initSprig() {
+        var button = document.querySelector(".sprig-button");
+        if (!button) return;
+
+        button.addEventListener("click", function () {
+            button.classList.remove("is-bouncing");
+            void button.offsetWidth;
+            button.classList.add("is-bouncing");
+        });
+
+        button.addEventListener("animationend", function (event) {
+            if (event.animationName === "sprig-click") {
+                button.classList.remove("is-bouncing");
+            }
+        });
+    }
+
     initCursor();
     initDotMark();
+    initSprig();
 })();
