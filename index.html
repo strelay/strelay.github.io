@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#F4F1E9">
+    <meta name="theme-color" content="#121110">
     <title>Strelay | Software, simplified.</title>
     <meta name="description" content="Strelay builds focused tools for everyday work. Iconsizer handles icon exports. Heroic Habit turns goals into trails. Email strelay@strelay.com.">
     <link rel="canonical" href="https://strelay.com/">
@@ -49,11 +49,15 @@
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true">
+        <span class="scroll-dot"></span>
+        <span class="scroll-bar"></span>
+    </div>
 
     <header class="masthead">
         <div class="wrap masthead-inner">
             <a class="brand" href="/" aria-label="Strelay home">
-                <img src="./images/strelay-lockup-horizontal.svg" alt="Strelay" width="109" height="32">
+                <img src="./images/strelay-lockup-horizontal-reverse.svg" alt="Strelay" width="109" height="32">
             </a>
             <nav class="masthead-nav" aria-label="Primary">
                 <a class="masthead-products" href="#projects">Products</a>
@@ -66,12 +70,15 @@
         <section class="hero" aria-labelledby="hero-title">
             <div class="wrap hero-grid">
                 <div class="hero-copy">
-                    <h1 id="hero-title">Complex in.<br>Simple out.</h1>
+                    <h1 id="hero-title">
+                        <span class="line"><span>Complex in.</span></span>
+                        <span class="line"><span>Simple out.</span></span>
+                    </h1>
                     <p class="hero-lead">Strelay builds focused tools for everyday work. Iconsizer handles the icon export grind. Heroic Habit makes consistency feel like progress.</p>
                     <a class="text-link hero-link" href="#projects">See the products <span aria-hidden="true">&darr;</span></a>
                 </div>
                 <div class="hero-visual" aria-hidden="true">
-                    <img src="./images/strelay-mark.svg" alt="" width="512" height="512">
+                    <img src="./images/strelay-mark-reverse-signal.svg" alt="" width="512" height="512">
                 </div>
             </div>
         </section>
@@ -94,12 +101,16 @@
                         <img src="./images/iconsizer-mark.svg" alt="" width="460" height="460">
                     </div>
                 </article>
+            </div>
+        </section>
 
-                <article class="product product-heroic" aria-labelledby="heroic-title">
+        <section class="heroic-feature" id="heroic" aria-labelledby="heroic-title">
+            <div class="wrap">
+                <article class="product product-heroic">
                     <div class="product-visual product-phone">
                         <img src="./images/heroic-habit-today-960.png"
                              srcset="./images/heroic-habit-today-640.png 640w, ./images/heroic-habit-today-960.png 960w"
-                             sizes="(max-width: 860px) 300px, 320px"
+                             sizes="(max-width: 860px) 300px, 360px"
                              width="960" height="2186"
                              alt="The Heroic Habit Today screen, showing a trail of completed waypoints."
                              decoding="async">
@@ -146,5 +157,6 @@
             </div>
         </section>
     </main>
+    <script src="./js/main.js"></script>
 </body>
 </html>
