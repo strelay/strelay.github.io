@@ -3,81 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Strelay - Building software that makes everyday tasks simpler.">
-    <link rel="shortcut icon" href="./images/favicon.png" type="image/x-icon">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#F4F1E9">
+    <title>Strelay | Software, simplified.</title>
+    <meta name="description" content="Strelay builds focused tools for everyday work. Iconsizer handles icon exports. Heroic Habit turns goals into trails. Email strelay@strelay.com.">
+    <link rel="canonical" href="https://strelay.com/">
+
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="./images/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Strelay">
+    <meta property="og:title" content="Strelay | Software, simplified.">
+    <meta property="og:description" content="Strelay builds focused tools for everyday work. Iconsizer handles icon exports. Heroic Habit turns goals into trails.">
+    <meta property="og:url" content="https://strelay.com/">
+    <meta property="og:image" content="https://strelay.com/images/strelay-og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Strelay split-circle mark on paper with the line Software, simplified.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Strelay | Software, simplified.">
+    <meta name="twitter:description" content="Strelay builds focused tools for everyday work. Iconsizer handles icon exports. Heroic Habit turns goals into trails.">
+    <meta name="twitter:image" content="https://strelay.com/images/strelay-og.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
-    <title>Strelay</title>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Strelay",
+      "url": "https://strelay.com/",
+      "email": "strelay@strelay.com",
+      "logo": "https://strelay.com/images/strelay-app-icon-1024.png",
+      "sameAs": [
+        "https://iconsizer.com/",
+        "https://heroichabit.com/"
+      ]
+    }
+    </script>
 </head>
 <body>
-    <header class="header">
-        <div class="wrapper">
-            <a href="/" class="logo">Strelay</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a class="brand" href="/" aria-label="Strelay home">
+                <img src="./images/strelay-lockup-horizontal.svg" alt="Strelay" width="109" height="32">
+            </a>
+            <nav class="masthead-nav" aria-label="Primary">
+                <a class="masthead-products" href="#projects">Products</a>
+                <a class="masthead-email" href="mailto:strelay@strelay.com">strelay@strelay.com</a>
+            </nav>
         </div>
     </header>
 
-    <section class="hero">
-        <canvas class="hero-canvas" id="heroCanvas"></canvas>
-        <div class="wrapper hero-content">
-            <h1>We build software that makes the complex simple.</h1>
-            <p class="hero-sub">Strelay creates focused, practical tools so you can spend less time on busywork and more time on what matters.</p>
-            <a href="#projects" class="btn">See our work &darr;</a>
-        </div>
-    </section>
-
-    <section class="features">
-        <div class="wrapper">
-            <h2 class="section-title">What we believe in</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <img src="./images/icon-bolt.svg" width="28" height="28" alt="">
-                    </div>
-                    <h3>Speed first</h3>
-                    <p>Every product we ship is built to eliminate friction and save you real time, whatever you're doing.</p>
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <h1 id="hero-title">Complex in.<br>Simple out.</h1>
+                    <p class="hero-lead">Strelay builds focused tools for everyday work. Iconsizer handles the icon export grind. Heroic Habit makes consistency feel like progress.</p>
+                    <a class="text-link hero-link" href="#projects">See the products <span aria-hidden="true">&darr;</span></a>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <img src="./images/icon-clock.svg" width="28" height="28" alt="">
-                    </div>
-                    <h3>Respect your time</h3>
-                    <p>No bloat, no unnecessary setup. Our tools work out of the box so you can stay focused.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <img src="./images/icon-pen.svg" width="28" height="28" alt="">
-                    </div>
-                    <h3>Crafted with care</h3>
-                    <p>We ship products that feel polished and are a pleasure to use, not just functional.</p>
+                <div class="hero-visual" aria-hidden="true">
+                    <img src="./images/strelay-mark.svg" alt="" width="512" height="512">
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="projects" id="projects">
-        <div class="wrapper">
-            <h2 class="section-title">Projects</h2>
-            <div class="project-card">
-                <div class="project-icon">
-                    <img src="./images/isLogo.png" alt="Iconsizer logo" width="96" height="96">
+        <section class="projects" id="projects" aria-labelledby="projects-title">
+            <div class="wrap">
+                <div class="projects-intro">
+                    <h2 id="projects-title">Two products.</h2>
+                    <p>A web tool and a mobile app, both built to get out of the way.</p>
                 </div>
-                <div class="project-info">
-                    <h3>Iconsizer</h3>
-                    <p>Your time is better spent on your app, not its icons. Get the right resolutions of your icon for all devices.</p>
-                    <a href="http://iconsizer.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Visit website &rarr;</a>
+
+                <article class="product product-iconsizer" aria-labelledby="iconsizer-title">
+                    <div class="product-copy">
+                        <p class="product-meta">Web tool, iconsizer.com</p>
+                        <h3 id="iconsizer-title">Iconsizer</h3>
+                        <p class="product-lead">Your time is better spent on your app, not its icons. Drop in one image and get every Android, iOS, favicon and SVG size you need.</p>
+                        <a class="text-link product-link" href="https://iconsizer.com/" target="_blank" rel="noopener noreferrer">Open Iconsizer <span aria-hidden="true">&nearr;</span></a>
+                    </div>
+                    <div class="product-visual product-triangle" aria-hidden="true">
+                        <img src="./images/iconsizer-mark.svg" alt="" width="460" height="460">
+                    </div>
+                </article>
+
+                <article class="product product-heroic" aria-labelledby="heroic-title">
+                    <div class="product-visual product-phone">
+                        <img src="./images/heroic-habit-today-960.png"
+                             srcset="./images/heroic-habit-today-640.png 640w, ./images/heroic-habit-today-960.png 960w"
+                             sizes="(max-width: 860px) 300px, 320px"
+                             width="960" height="2186"
+                             alt="The Heroic Habit Today screen, showing a trail of completed waypoints."
+                             decoding="async">
+                    </div>
+                    <div class="product-copy product-copy-heroic">
+                        <p class="product-meta">Mobile app, heroichabit.com</p>
+                        <h3 id="heroic-title">Heroic Habit</h3>
+                        <p class="product-lead">Turn the goals you care about into a trail you can see. Pick a route, mark your waypoints, and grow a character that reflects your progress.</p>
+                        <p class="product-lead product-lead-secondary">A trail is a path to a real goal. A waypoint is one quest you mark today. The route draws itself behind you.</p>
+                        <a class="text-link product-link" href="https://heroichabit.com/" target="_blank" rel="noopener noreferrer">Visit Heroic Habit <span aria-hidden="true">&nearr;</span></a>
+                    </div>
+                    <p class="product-quote">&ldquo;Your guide, not your judge.&rdquo;</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="approach" id="approach" aria-labelledby="approach-title">
+            <div class="wrap approach-grid">
+                <h2 id="approach-title">Built to be used<br>every day.</h2>
+                <div class="approach-copy">
+                    <p>We keep the product set small on purpose. A tool earns its place by saving you time in the first week, not by adding another dashboard to check.</p>
+                    <p>Iconsizer removes a boring export job. Heroic Habit makes a daily habit feel like progress. Neither needs a manual.</p>
+                    <p class="approach-close">No upsell. No dark patterns. No features that exist to fill a pricing page.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer class="footer">
-        <div class="wrapper">
-            <p>&copy; 2026 Strelay. All rights reserved.</p>
-        </div>
-    </footer>
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="wrap">
+                <div class="contact-head">
+                    <img class="contact-mark" src="./images/strelay-mark-on-signal.svg" alt="" width="40" height="40">
+                    <h2 id="contact-title">Have something complex?</h2>
+                </div>
+                <a class="contact-email" href="mailto:strelay@strelay.com">strelay@strelay.com</a>
+                <p class="contact-copy">Tell us what&rsquo;s getting in the way. We read every message.</p>
 
-    <script src="./js/main.js"></script>
+                <footer class="footer">
+                    <p>&copy; 2026 Strelay. All rights reserved.</p>
+                    <nav aria-label="Products">
+                        <a href="https://iconsizer.com/" target="_blank" rel="noopener noreferrer">Iconsizer</a>
+                        <a href="https://heroichabit.com/" target="_blank" rel="noopener noreferrer">Heroic Habit</a>
+                    </nav>
+                </footer>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
