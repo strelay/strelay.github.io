@@ -16,59 +16,6 @@
         return Math.min(max, Math.max(min, value));
     }
 
-    /* Trailing signal cursor */
-
-    function initCursor() {
-        if (mobileQuery.matches || reduceMotion.matches) return;
-        if (window.matchMedia("(hover: none)").matches) return;
-
-        var cursor = document.querySelector(".cursor");
-        if (!cursor) return;
-
-        var x = window.innerWidth / 2;
-        var y = window.innerHeight / 2;
-        var targetX = x;
-        var targetY = y;
-        var active = false;
-
-        window.addEventListener("pointermove", function (event) {
-            targetX = event.clientX;
-            targetY = event.clientY;
-            if (!active) {
-                active = true;
-                cursor.classList.add("is-active");
-            }
-        }, { passive: true });
-
-        Array.prototype.forEach.call(document.querySelectorAll("a, button"), function (element) {
-            if (element.classList.contains("sprig-button")) return;
-
-            element.addEventListener("pointerenter", function () {
-                cursor.classList.add("is-link");
-            });
-            element.addEventListener("pointerleave", function () {
-                cursor.classList.remove("is-link");
-            });
-        });
-
-        window.addEventListener("pointerdown", function () {
-            cursor.classList.add("is-down");
-        });
-
-        window.addEventListener("pointerup", function () {
-            cursor.classList.remove("is-down");
-        });
-
-        function loop() {
-            x += (targetX - x) * 0.18;
-            y += (targetY - y) * 0.18;
-            cursor.style.transform = "translate3d(" + x + "px, " + y + "px, 0) translate(-50%, -50%)";
-            window.requestAnimationFrame(loop);
-        }
-
-        loop();
-    }
-
     /* Dot-matrix relay mark */
 
     function initDotMark() {
@@ -390,7 +337,6 @@
         });
     }
 
-    initCursor();
     initDotMark();
     initSprig();
 })();
