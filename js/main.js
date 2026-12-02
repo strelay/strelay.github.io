@@ -41,6 +41,8 @@
         }, { passive: true });
 
         Array.prototype.forEach.call(document.querySelectorAll("a, button"), function (element) {
+            if (element.classList.contains("sprig-button")) return;
+
             element.addEventListener("pointerenter", function () {
                 cursor.classList.add("is-link");
             });
@@ -345,22 +347,41 @@
         });
     }
 
-    /* Sprig click bounce */
+    /* Sprig click animations */
 
     function initSprig() {
         var button = document.querySelector(".sprig-button");
         if (!button) return;
 
+        var mascot = button.querySelector(".mascot");
+        if (!mascot) return;
+
+        var states = ["is-hop", "is-wiggle", "is-signature"];
+        var stateIndex = 0;
+        var timer = null;
+
+        function clearState() {
+            mascot.classList.remove("is-hop", "is-wiggle", "is-signature");
+        }
+
         button.addEventListener("click", function () {
-            button.classList.remove("is-bouncing");
-            void button.offsetWidth;
-            button.classList.add("is-bouncing");
+            window.clearTimeout(timer);
+            clearState();
+            mascot.classList.remove("is-idle");
+            void mascot.getBoundingClientRect();
+
+            var state = states[stateIndex % states.length];
+            stateIndex += 1;
+            mascot.classList.add(state);
+
+            timer = window.setTimeout(function () {
+                mascot.classList.remove(state);
+                mascot.classList.add("is-idle");
+            }, 900);
         });
 
-        button.addEventListener("animationend", function (event) {
-            if (event.animationName === "sprig-click") {
-                button.classList.remove("is-bouncing");
-            }
+        button.addEventListener("pointerup", function () {
+            button.blur();
         });
     }
 

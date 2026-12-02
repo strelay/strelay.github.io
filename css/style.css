@@ -414,53 +414,201 @@ a {
     width: 31%;
     padding: 0;
     border: 0;
+    border-radius: 50%;
+    outline: none;
     background: none;
     cursor: pointer;
     transform: translateX(-25%);
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
 }
 
-.sprig {
+.sprig-button:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.sprig-button:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 6px;
+}
+
+.sprig-button .mascot {
     display: block;
     width: 100%;
     height: auto;
-    animation: bob 6s ease-in-out infinite;
-    transform-origin: 50% 100%;
+    overflow: visible;
 }
 
-.sprig-button.is-bouncing .sprig {
-    animation: sprig-click 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.mascot {
+    overflow: visible;
+    transform-box: fill-box;
+    transform-origin: bottom center;
 }
 
-@keyframes bob {
+.mascot .m-eye,
+.mascot .m-sprout,
+.mascot .m-pupil {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.mascot .m-lean,
+.mascot .m-figure {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+}
+
+.mascot.is-hop .m-figure {
+    animation: m-hop 0.52s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.mascot.is-wiggle .m-figure {
+    animation: m-wiggle 0.5s ease;
+}
+
+.mascot.is-signature[data-sig="sprout-sway"] .m-sprout {
+    animation: m-sway 0.6s ease;
+}
+
+.mascot.is-idle .m-figure {
+    animation: m-idle 4.8s ease-in-out infinite;
+}
+
+.mascot.is-idle .m-eye {
+    animation: m-blink-loop 6.5s ease-in-out infinite;
+}
+
+.mascot.is-idle .m-pupil {
+    animation: m-look 24s ease-in-out infinite;
+}
+
+.mascot.is-idle .m-lean {
+    animation: m-lean 24s ease-in-out infinite;
+}
+
+@keyframes m-idle {
     0%,
     100% {
-        transform: translateY(0) rotate(-2deg);
+        transform: translateY(0);
     }
 
     50% {
-        transform: translateY(-8px) rotate(2deg);
+        transform: translateY(-3px);
     }
 }
 
-@keyframes sprig-click {
-    0% {
-        transform: translateY(0) rotate(-2deg);
-    }
-
-    28% {
-        transform: translateY(-16px) rotate(8deg);
-    }
-
-    52% {
-        transform: translateY(0) rotate(-6deg);
-    }
-
-    72% {
-        transform: translateY(-6px) rotate(3deg);
-    }
-
+@keyframes m-blink-loop {
+    0%,
+    91%,
+    95%,
     100% {
-        transform: translateY(0) rotate(-2deg);
+        transform: scaleY(1);
+    }
+
+    93% {
+        transform: scaleY(0.08);
+    }
+}
+
+@keyframes m-look {
+    0%,
+    30% {
+        transform: translate(0, 0);
+    }
+
+    35% {
+        transform: translate(2px, 0);
+    }
+
+    40%,
+    80% {
+        transform: translate(0, 0);
+    }
+
+    85% {
+        transform: translate(-2px, 0);
+    }
+
+    90%,
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes m-lean {
+    0%,
+    30% {
+        transform: rotate(0);
+    }
+
+    35% {
+        transform: rotate(0.5deg);
+    }
+
+    40%,
+    80% {
+        transform: rotate(0);
+    }
+
+    85% {
+        transform: rotate(-0.5deg);
+    }
+
+    90%,
+    100% {
+        transform: rotate(0);
+    }
+}
+
+@keyframes m-hop {
+    0%,
+    100% {
+        transform: translateY(0) scaleY(1);
+    }
+
+    18% {
+        transform: translateY(2px) scaleY(0.92);
+    }
+
+    55% {
+        transform: translateY(-14px) scaleY(1.04);
+    }
+
+    82% {
+        transform: translateY(0) scaleY(0.96);
+    }
+}
+
+@keyframes m-wiggle {
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    30% {
+        transform: rotate(-4deg);
+    }
+
+    65% {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes m-sway {
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    35% {
+        transform: rotate(-9deg);
+    }
+
+    70% {
+        transform: rotate(7deg);
     }
 }
 
@@ -762,8 +910,8 @@ a {
     .hero h1 .line > span,
     .hero-lead,
     .hero-link,
-    .sprig,
-    .sprig-button.is-bouncing .sprig {
+    .mascot,
+    .mascot * {
         animation: none !important;
     }
 
